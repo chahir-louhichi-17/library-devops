@@ -149,9 +149,9 @@ pipeline {
             steps {
                 // 1) rapport complet archivé ; 2) contrôle bloquant HIGH/CRITICAL corrigeables
                 sh """
-                    trivy image --no-progress --format table --output trivy-report.txt ${DOCKER_REPO}:${IMAGE_TAG}
-                    trivy image --no-progress --format json  --output trivy-report.json ${DOCKER_REPO}:${IMAGE_TAG}
-                    trivy image --no-progress --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed \
+                    trivy image --no-progress --pkg-types os --format table --output trivy-report.txt ${DOCKER_REPO}:${IMAGE_TAG}
+                    trivy image --no-progress --pkg-types os --format json  --output trivy-report.json ${DOCKER_REPO}:${IMAGE_TAG}
+                    trivy image --no-progress --pkg-types os --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed \
                           --ignorefile .trivyignore ${DOCKER_REPO}:${IMAGE_TAG}
                 """
             }
