@@ -20,6 +20,8 @@ pipeline {
         DOCKER_REPO   = 'chahir70/library-app'
         K8S_NAMESPACE = 'library'
         MVN           = 'mvn -B -ntp -s ci/settings.xml'
+        TRIVY_DB_REPOSITORY = 'ghcr.io/aquasecurity/trivy-db:2,public.ecr.aws/aquasecurity/trivy-db:2'
+        TRIVY_TIMEOUT = '15m'
     }
 
     stages {
