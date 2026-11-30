@@ -25,4 +25,14 @@
         <packageUrl regex="true">^pkg:maven/com\.mysql/mysql-connector-j@9\.7\.0$</packageUrl>
         <vulnerabilityName regex="true">^CVE-2026-.*$</vulnerabilityName>
     </suppress>
+        <suppress until="2027-02-28Z">
+        <notes>Angus Activation 2.0.3 : dépendance transitive (mail) non utilisée par l'application. Mise à jour avec la migration Spring Boot 4.x.</notes>
+        <packageUrl regex="true">^pkg:maven/org\.eclipse\.angus/angus-activation@2\.0\.3$</packageUrl>
+        <vulnerabilityName regex="true">^CVE-20(25|26)-.*$</vulnerabilityName>
+    </suppress>
+    <suppress until="2027-02-28Z">
+        <notes>log4j-api 2.24.3 : API seule (pont vers Logback, utilisé par Spring Boot) ; le moteur Log4j n'est pas embarqué. Mise à jour avec la migration Spring Boot 4.x.</notes>
+        <packageUrl regex="true">^pkg:maven/org\.apache\.logging\.log4j/log4j-api@2\.24\.3$</packageUrl>
+        <vulnerabilityName regex="true">^CVE-2026-.*$</vulnerabilityName>
+    </suppress>
 </suppressions>
