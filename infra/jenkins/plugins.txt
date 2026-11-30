@@ -1,0 +1,17 @@
+git
+github
+github-branch-source
+basic-branch-build-strategies
+workflow-aggregator
+pipeline-stage-view
+pipeline-graph-view
+credentials-binding
+plain-credentials
+timestamper
+ws-cleanup
+junit
+htmlpublisher
+sonar
+dependency-check-jenkins-plugin
+docker-workflow
+kubernetes-cli

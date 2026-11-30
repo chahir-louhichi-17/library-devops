@@ -1,0 +1,68 @@
+# Tier applicatif : API Spring Boot.
+# IMAGE_PLACEHOLDER est remplacé par Jenkins par <repo>:<version>-<build>-<commit>.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-app
+  namespace: library
+  labels: { app: library-app, tier: backend }
+spec:
+  replicas: 1                      # 1 pour un PC de 16 Go ; 2 si plus de RAM
+  revisionHistoryLimit: 5          # révisions conservées pour le rollback
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels: { app: library-app }
+  template:
+    metadata:
+      labels: { app: library-app, tier: backend }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+        - name: app
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: library-config }
+          env:
+            - name: DB_USER
+              valueFrom: { secretKeyRef: { name: library-db-secret, key: username } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: library-db-secret, key: password } }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 5
+            failureThreshold: 36         # jusqu'à 3 min pour démarrer
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: library-app
+  namespace: library
+  labels: { app: library-app }
+spec:
+  type: NodePort
+  selector: { app: library-app }
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      nodePort: 30080

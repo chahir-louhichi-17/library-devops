@@ -1,0 +1,18 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets et fichiers locaux : ne jamais committer
+.env
+infra/.env
+kubeconfig*
+*.pem
+*.key
+
+# Rapports générés
+trivy-report.*
+smoke-report.txt

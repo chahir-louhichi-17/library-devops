@@ -1,0 +1,81 @@
+# Outillage CI/CD local : Jenkins + SonarQube + Nexus + relais webhook smee.
+# Compatible Windows 11 / Docker Desktop (et Linux).
+#
+# PRÉREQUIS : Minikube doit être démarré AVANT (minikube start --driver=docker),
+# car Jenkins se branche sur le réseau Docker "minikube" pour joindre le cluster.
+#
+# Dans les conteneurs, les outils se joignent par leur nom :
+#   http://jenkins:8080   http://sonarqube:9000   http://nexus:8081
+# Depuis le navigateur Windows : http://localhost:8080 / :9000 / :8081
+services:
+  jenkins:
+    build: ./jenkins
+    image: devops-jenkins:local
+    container_name: jenkins
+    user: root                     # accès au socket Docker (démo locale uniquement)
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      JAVA_OPTS: "-Xmx768m"
+    networks: [devops, minikube]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - trivy_cache:/root/.cache/trivy
+      - maven_repo:/root/.m2          # cache Maven + base NVD de Dependency-Check
+
+  sonarqube:
+    image: sonarqube:10.6-community
+    container_name: sonarqube
+    restart: unless-stopped
+    ports:
+      - "9000:9000"                # admin / admin au 1er login
+    networks: [devops]
+    environment:
+      # Évite le réglage vm.max_map_count, pénible sous Docker Desktop
+      SONAR_SEARCH_JAVAADDITIONALOPTS: "-Dnode.store.allow_mmap=false"
+      # Mémoire réduite pour un PC de 16 Go
+      SONAR_SEARCH_JAVAOPTS: "-Xms384m -Xmx384m"
+      SONAR_WEB_JAVAOPTS: "-Xmx384m"
+      SONAR_CE_JAVAOPTS: "-Xmx384m"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+      - sonar_logs:/opt/sonarqube/logs
+
+  nexus:
+    image: sonatype/nexus3:3.72.0
+    container_name: nexus
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    networks: [devops]
+    environment:
+      INSTALL4J_ADD_VM_PARAMS: "-Xms384m -Xmx768m -XX:MaxDirectMemorySize=512m"
+    volumes:
+      - nexus_data:/nexus-data
+
+  # Relais webhook GitHub -> Jenkins (open source, sans compte).
+  # Mettre l'URL de votre canal https://smee.io/... dans infra/.env (SMEE_URL=...)
+  smee:
+    image: node:20-alpine
+    container_name: smee
+    restart: unless-stopped
+    networks: [devops]
+    command: ["npx", "--yes", "smee-client", "--url", "${SMEE_URL}", "--target", "http://jenkins:8080/github-webhook/"]
+    depends_on: [jenkins]
+
+networks:
+  devops:
+  minikube:
+    external: true                 # réseau créé par "minikube start --driver=docker"
+
+volumes:
+  jenkins_home:
+  trivy_cache:
+  maven_repo:
+  sonar_data:
+  sonar_extensions:
+  sonar_logs:
+  nexus_data:

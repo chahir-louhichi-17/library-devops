@@ -1,0 +1,11 @@
+# Configuration non sensible, externalisée (E08/E09)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: library-config
+  namespace: library
+data:
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  DB_NAME: librarydb
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75.0"

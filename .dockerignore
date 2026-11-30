@@ -1,0 +1,3 @@
+# On n'envoie au démon Docker que le jar
+*
+!target/library-app.jar

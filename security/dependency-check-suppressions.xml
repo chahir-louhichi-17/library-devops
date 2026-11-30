@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Exceptions OWASP Dependency-Check — procédure : voir docs/SECURITE.md
+     Toute suppression doit avoir : justification, approbateur, date d'expiration (until=). -->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+    <!-- Exemple (à recopier si besoin) :
+    <suppress until="2027-01-31Z">
+        <notes>Faux positif : le CPE vise un autre produit. Approuvé par : encadrant, 2026-12-05.</notes>
+        <packageUrl regex="true">^pkg:maven/org\.exemple/lib@.*$</packageUrl>
+        <cve>CVE-0000-00000</cve>
+    </suppress>
+    -->
+</suppressions>
