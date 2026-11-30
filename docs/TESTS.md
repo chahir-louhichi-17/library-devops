@@ -32,7 +32,7 @@ Les dépôts JPA sont simulés (mocks). L'horloge est figée (`Clock.fixed`), ce
 | I3 | **échec contrôlé** : 2ᵉ emprunt du dernier exemplaire | 409, base inchangée (1 seul emprunt) |
 | I4 | retour d'un emprunt | 200, stock en base restauré |
 | I5 | **échec contrôlé** : données invalides | 400 |
-| I6 | santé + métriques Prometheus | `UP`, `library_loans_created` exposé |
+| I6 | santé + métriques Prometheus | `UP`, `library_loans_issued` exposé |
 
 La base est isolée : H2 en mémoire, profil `test`. Le jeu de données est réinitialisé avant chaque test (`@BeforeEach`).
 

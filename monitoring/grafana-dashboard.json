@@ -162,7 +162,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(library_loans_created_total[1h])) or vector(0)"
+          "expr": "sum(increase(library_loans_issued_total[1h])) or vector(0)"
         }
       ]
     },
@@ -446,7 +446,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(library_loans_created_total[5m]))",
+          "expr": "sum(increase(library_loans_issued_total[5m]))",
           "legendFormat": "créés"
         },
         {

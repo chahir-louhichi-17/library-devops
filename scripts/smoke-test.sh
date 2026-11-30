@@ -32,7 +32,7 @@ curl -fsS "${BASE_URL}/api/books/${ID}" | grep -q "\"isbn\":\"${ISBN}\"" \
 check "S2 création + consultation d'un livre (id=${ID})"
 
 # S3 - observabilité : métriques exposées pour Prometheus
-curl -fsS "${BASE_URL}/actuator/prometheus" | grep -q "library_loans_created_total" \
+curl -fsS "${BASE_URL}/actuator/prometheus" | grep -q "library_loans_issued_total" \
   || fail "S3 endpoint Prometheus"
 check "S3 métriques Prometheus exposées"
 

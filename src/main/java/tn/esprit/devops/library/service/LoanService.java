@@ -37,7 +37,7 @@ public class LoanService {
         this.memberRepository = memberRepository;
         this.clock = clock;
         // Métriques métier exposées à Prometheus (E10)
-        this.loansCreated = Counter.builder("library_loans_created")
+        this.loansCreated = Counter.builder("library_loans_issued")
                 .description("Nombre d'emprunts créés").register(meterRegistry);
         this.loansRefused = Counter.builder("library_loans_refused")
                 .description("Nombre d'emprunts refusés par une règle métier").register(meterRegistry);

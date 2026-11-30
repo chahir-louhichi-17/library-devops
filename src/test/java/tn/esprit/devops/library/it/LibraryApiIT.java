@@ -129,6 +129,6 @@ class LibraryApiIT {
         mvc.perform(get("/actuator/health")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
         mvc.perform(get("/actuator/prometheus")).andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("library_loans_created")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("library_loans_issued")));
     }
 }

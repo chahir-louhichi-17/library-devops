@@ -68,7 +68,7 @@ class LoanServiceTest {
         assertThat(book.getAvailableCopies()).isZero();
         assertThat(loan.getLoanDate()).isEqualTo(TODAY);
         assertThat(loan.getDueDate()).isEqualTo(TODAY.plusDays(LoanService.LOAN_DURATION_DAYS));
-        assertThat(meterRegistry.counter("library_loans_created").count()).isEqualTo(1.0);
+        assertThat(meterRegistry.counter("library_loans_issued").count()).isEqualTo(1.0);
     }
 
     @Test
