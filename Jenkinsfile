@@ -17,7 +17,7 @@ pipeline {
         APP_NAME      = 'library-app'
         NEXUS_URL     = 'http://nexus:8081'      // nom du conteneur sur le réseau Docker "devops"
         // >>> À ADAPTER : votre compte Docker Hub (dépôt public) <<<
-        DOCKER_REPO   = 'VOTRE_USER_DOCKERHUB/library-app'
+        DOCKER_REPO   = 'chahir70/library-app'
         K8S_NAMESPACE = 'library'
         MVN           = 'mvn -B -ntp -s ci/settings.xml'
     }
