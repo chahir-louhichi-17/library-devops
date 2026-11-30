@@ -94,12 +94,23 @@ pipeline {
             }
         }
 
-        stage('Scan dépendances (OWASP)') {
+        stage('Mise à jour base NVD') {
             steps {
                 withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
-                    // Bloquant si une dépendance a un CVSS >= 7 (HIGH/CRITICAL), hors exceptions approuvées
-                    sh "${MVN} org.owasp:dependency-check-maven:check -DnvdApiKey=\$NVD_API_KEY"
+                    // Panne de l'API NVD = incident d'infrastructure : étape jaune, on garde la base locale
+                    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                        retry(2) {
+                            sh "${MVN} org.owasp:dependency-check-maven:update-only -DnvdApiKey=\$NVD_API_KEY"
+                        }
+                    }
                 }
+            }
+        }
+
+        stage('Scan dépendances (OWASP)') {
+            steps {
+                // Bloquant si une dépendance a un CVSS >= 7 (HIGH/CRITICAL), hors exceptions approuvées
+                sh "${MVN} org.owasp:dependency-check-maven:check -DautoUpdate=false"
             }
             post {
                 always {

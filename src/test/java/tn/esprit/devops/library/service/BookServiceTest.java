@@ -49,7 +49,9 @@ class BookServiceTest {
     void create_rejectsDuplicateIsbn() {
         when(bookRepository.existsByIsbn("978-1")).thenReturn(true);
 
-        assertThatThrownBy(() -> bookService.create(new BookRequest("978-1", "X", "Y", 1)))
+        BookRequest duplicate = new BookRequest("978-1", "X", "Y", 1);
+
+        assertThatThrownBy(() -> bookService.create(duplicate))
                 .isInstanceOf(BusinessException.class)
                 .hasMessageContaining("978-1");
         verify(bookRepository, never()).save(any());

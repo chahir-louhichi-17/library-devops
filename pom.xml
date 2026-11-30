@@ -198,7 +198,8 @@
                         <suppressionFile>security/dependency-check-suppressions.xml</suppressionFile>
                     </suppressionFiles>
                     <nvdApiKey>${nvdApiKey}</nvdApiKey>
-                    <nvdApiDelay>4000</nvdApiDelay>
+                    <nvdApiDelay>1000</nvdApiDelay>
+                    <nvdApiResultsPerPage>1000</nvdApiResultsPerPage>
                     <nvdMaxRetryCount>10</nvdMaxRetryCount>
                     <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
                     <retireJsAnalyzerEnabled>false</retireJsAnalyzerEnabled>

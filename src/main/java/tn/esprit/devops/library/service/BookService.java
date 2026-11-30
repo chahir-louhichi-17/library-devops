@@ -41,7 +41,8 @@ public class BookService {
 
     @Transactional
     public void delete(Long id) {
-        Book book = findById(id);
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Livre introuvable : " + id));
         if (book.getAvailableCopies() < book.getTotalCopies()) {
             throw new BusinessException("Impossible de supprimer un livre ayant des emprunts en cours");
         }
