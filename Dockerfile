@@ -11,9 +11,8 @@ LABEL org.opencontainers.image.title="library-app" \
       org.opencontainers.image.revision="${REVISION}" \
       org.opencontainers.image.description="API bibliothèque - projet DevOps 5A"
 
-# Mises à jour de sécurité de l'image de base + utilisateur non root
-RUN apk upgrade --no-cache \
- && addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
+# Utilisateur non root (pas de mise à jour réseau au build : Trivy contrôle l image)
+RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
 
 WORKDIR /app
 COPY ${JAR_FILE} app.jar
