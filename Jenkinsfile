@@ -10,7 +10,7 @@ pipeline {
         timestamps()
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '20'))
-        timeout(time: 60, unit: 'MINUTES')
+        timeout(time: 120, unit: 'MINUTES')
     }
 
     environment {
@@ -169,7 +169,7 @@ pipeline {
                                                   usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
                     sh '''
                         echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin
-                        docker push ${DOCKER_REPO}:${IMAGE_TAG}
+                        for i in 1 2 3; do docker push ${DOCKER_REPO}:${IMAGE_TAG} && break; [ "$i" = 3 ] && exit 1; echo "Push echoue, nouvel essai $i/3"; sleep 20; done
                         docker logout
                     '''
                 }
