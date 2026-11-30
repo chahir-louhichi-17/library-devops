@@ -22,7 +22,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <springdoc.version>2.6.0</springdoc.version>
         <jacoco.version>0.8.12</jacoco.version>
-        <dependency-check.version>10.0.4</dependency-check.version>
+        <dependency-check.version>12.1.0</dependency-check.version>
         <!-- Sonar -->
         <sonar.projectKey>library-app</sonar.projectKey>
         <sonar.projectName>library-app</sonar.projectName>
@@ -198,6 +198,8 @@
                         <suppressionFile>security/dependency-check-suppressions.xml</suppressionFile>
                     </suppressionFiles>
                     <nvdApiKey>${nvdApiKey}</nvdApiKey>
+                    <nvdApiDelay>4000</nvdApiDelay>
+                    <nvdMaxRetryCount>10</nvdMaxRetryCount>
                     <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
                     <retireJsAnalyzerEnabled>false</retireJsAnalyzerEnabled>
                 </configuration>
